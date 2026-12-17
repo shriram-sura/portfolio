@@ -617,17 +617,17 @@ export function YieldArchitectureDiagram() {
       </div>
 
       {/* Desktop Pipeline with Animated SVG Data-Flow Connectors */}
-      <div className="grid gap-3 md:grid-cols-[1fr_24px_1fr_24px_1fr_24px_1fr_24px_1fr] md:items-stretch">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_20px_minmax(0,1fr)_20px_minmax(0,1fr)_20px_minmax(0,1fr)_20px_minmax(0,1fr)] lg:items-stretch lg:gap-2.5">
         {stages.map((stage, idx) => {
           const isActive = idx === activeIndex;
           return (
             <React.Fragment key={stage.step}>
-              <Reveal delay={idx * 0.05} className="flex">
+              <Reveal delay={idx * 0.05} className="flex min-w-0">
                 <button
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-pressed={isActive}
-                  className={`flex w-full cursor-pointer flex-col justify-between rounded-lg border p-3.5 text-left transition-all duration-200 ${
+                  className={`flex w-full min-w-0 cursor-pointer flex-col justify-between rounded-lg border p-3.5 text-left transition-all duration-200 ${
                     isActive
                       ? "border-[var(--accent)] bg-[var(--bg-elevated)] shadow-sm"
                       : "border-[var(--border-subtle)] bg-[var(--bg-primary)] hover:border-[var(--border-strong)]"
@@ -654,12 +654,12 @@ export function YieldArchitectureDiagram() {
 
               {idx < stages.length - 1 && (
                 <div
-                  className="hidden items-center justify-center md:flex"
+                  className="hidden items-center justify-center lg:flex"
                   aria-hidden="true"
                 >
                   <svg
                     viewBox="0 0 24 16"
-                    className="h-4 w-6 overflow-visible"
+                    className="h-4 w-5 overflow-visible"
                     fill="none"
                   >
                     <line
@@ -703,11 +703,11 @@ export function YieldArchitectureDiagram() {
           </span>
         </div>
         <div className="mt-2 grid gap-2 font-mono text-[11px] sm:grid-cols-2">
-          <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1.5">
+          <div className="min-w-0 break-words rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1.5">
             <span className="text-[var(--text-secondary)]">in: </span>
             <span className="text-[var(--text-primary)]">{activeStage.packetIn}</span>
           </div>
-          <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1.5">
+          <div className="min-w-0 break-words rounded border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-2.5 py-1.5">
             <span className="text-[var(--text-secondary)]">out: </span>
             <span className="text-[var(--text-primary)]">{activeStage.packetOut}</span>
           </div>
