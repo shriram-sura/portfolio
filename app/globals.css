@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/*
+ * Dual-theme design system tokens for Shriram Sura Portfolio (V2)
+ * Dark and light modes are individually calibrated for >= 4.5:1 text contrast.
+ */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #101114;
+  --bg-secondary: #191b1f;
+  --bg-elevated: #25282d;
+  --bg-nav: rgba(16, 17, 20, 0.96);
+  --text-primary: #f5f3ee;
+  --text-secondary: #9fa3ab;
+  --accent: #91c8a9;
+  --accent-soft: rgba(145, 200, 169, 0.12);
+  --accent-glow: rgba(145, 200, 169, 0.08);
+  --accent-ink: #101114;
+  --border-subtle: rgba(245, 243, 238, 0.1);
+  --border-strong: rgba(245, 243, 238, 0.2);
+  --grid-line: rgba(245, 243, 238, 0.032);
+  --shadow-elevated: 0 24px 56px -26px rgba(0, 0, 0, 0.72);
+  --shadow-card-hover: 0 12px 32px -18px rgba(0, 0, 0, 0.6);
+  --code-bg: #15171b;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f5f3ee;
+  --bg-secondary: #ece9e2;
+  --bg-elevated: #ffffff;
+  --bg-nav: rgba(245, 243, 238, 0.96);
+  --text-primary: #18191b;
+  --text-secondary: #585c63;
+  --accent: #28664d;
+  --accent-soft: rgba(40, 102, 77, 0.1);
+  --accent-glow: rgba(40, 102, 77, 0.07);
+  --accent-ink: #ffffff;
+  --border-subtle: #dddfda;
+  --border-strong: #c2c5bd;
+  --grid-line: rgba(24, 25, 27, 0.042);
+  --shadow-elevated: 0 22px 48px -26px rgba(24, 25, 27, 0.18);
+  --shadow-card-hover: 0 12px 28px -18px rgba(24, 25, 27, 0.14);
+  --code-bg: #ece9e2;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-x: clip;
+}
+
+/* Subtle Swiss architectural grid backdrop */
+.swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Understated ambient sage aura for hero */
+.hero-ambient-aura {
+  background: radial-gradient(
+    ellipse 60% 50% at 75% 24%,
+    var(--accent-glow),
+    transparent 70%
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth theme-aware surface transitions */
+.theme-surface {
+  transition:
+    background-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Staggered progressive-enhancement hero entrance (keeps >=98% opacity for instant contrast & LCP) */
+@keyframes hero-enter {
+  from {
+    opacity: 0.98;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Yield architecture data-flow pulse */
+@keyframes flow-pulse {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-dash-animate {
+  stroke-dasharray: 6 6;
+  animation: flow-pulse 1.6s linear infinite;
+}
+
+/* Accessible high-contrast focus indicator */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-enter,
+  .flow-dash-animate {
+    animation: none !important;
+  }
+}
