@@ -33,11 +33,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   ...(HAS_CONFIRMED_PRODUCTION_URL ? { metadataBase: new URL(SITE_URL) } : {}),
   title: {
-    default: "Shriram Sura — AI & Software Engineering Portfolio",
+    default: "Shriram Sura — Aspiring Software Engineer | AI & Full-Stack Development",
     template: "%s | Shriram Sura",
   },
   description:
-    "Explore the projects, engineering experience and technical skills of Shriram Sura, an Information Technology student and AI Consulting Intern based in Hyderabad, India.",
+    "Explore the projects, engineering experience and technical skills of Shriram Sura, an aspiring software engineer focused on AI systems and full-stack development in Hyderabad, India.",
   keywords: [
     "Shriram Sura",
     "AI Engineering",
@@ -56,15 +56,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     ...(HAS_CONFIRMED_PRODUCTION_URL ? { url: SITE_URL } : {}),
     siteName: PROFILE.name,
-    title: "Shriram Sura — AI & Software Engineering Portfolio",
+    title: "Shriram Sura — Aspiring Software Engineer | AI & Full-Stack Development",
     description:
-      "Explore the projects, engineering experience and technical skills of Shriram Sura, an Information Technology student and AI Consulting Intern based in Hyderabad, India.",
+      "Explore the projects, engineering experience and technical skills of Shriram Sura, an aspiring software engineer focused on AI systems and full-stack development in Hyderabad, India.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shriram Sura — AI & Software Engineering Portfolio",
+    title: "Shriram Sura — Aspiring Software Engineer | AI & Full-Stack Development",
     description:
-      "AI & Software Engineering portfolio featuring Yield, RetainIQ, and Smart Canteen.",
+      "Aspiring Software Engineer | AI & Full-Stack Development portfolio featuring Yield, RetainIQ, and Smart Canteen.",
   },
   robots: IS_PREVIEW_DEPLOYMENT
     ? { index: false, follow: false }

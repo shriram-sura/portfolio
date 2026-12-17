@@ -158,9 +158,9 @@ export function CommandPalette({
       {
         id: "sec-exp",
         group: "Homepage Sections",
-        label: "Experience (Mygo Consulting)",
+        label: "Professional Experience",
         hint: "#experience",
-        keywords: "experience internship mygo consulting",
+        keywords: "experience internship background",
         icon: ArrowRight,
       },
       {

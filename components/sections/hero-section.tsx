@@ -133,7 +133,7 @@ export function HeroSection() {
                         {PROFILE.name}
                       </div>
                       <div className="text-xs text-[var(--text-secondary)]">
-                        Intern — AI Consulting Team · Mygo Consulting
+                        {PROFILE.portraitSubtitle}
                       </div>
                     </div>
                   </div>

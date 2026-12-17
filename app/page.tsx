@@ -23,7 +23,7 @@ export default async function HomePage() {
     name: PROFILE.name,
     ...(HAS_CONFIRMED_PRODUCTION_URL ? { url: SITE_URL } : {}),
     email: PROFILE.email,
-    jobTitle: "AI Consulting Intern & B.Tech Information Technology Student",
+    jobTitle: PROFILE.headlineRole,
     address: {
       "@type": "PostalAddress",
       addressLocality: "Hyderabad",

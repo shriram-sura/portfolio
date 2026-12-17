@@ -60,7 +60,7 @@ export default function OpenGraphImage() {
             </span>
           </div>
           <span style={{ fontSize: "18px", color: "#91C8A9" }}>
-            AI &amp; Software Engineering
+            Aspiring Software Engineer | AI &amp; Full-Stack
           </span>
         </div>
 

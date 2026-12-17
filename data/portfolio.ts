@@ -86,11 +86,12 @@ export const IS_PREVIEW_DEPLOYMENT =
 export const PROFILE = {
   name: "Shriram Sura",
   monogram: "SS",
-  headlineRole: "AI & Software Engineering",
+  headlineRole: "Aspiring Software Engineer | AI & Full-Stack Development",
   heroHeadline: "I build software. I make it intelligent.",
   heroSupporting:
-    "AI Consulting Intern and Information Technology student at CBIT, building intelligent applications and reliable full-stack systems.",
-  statusSummary: "AI Consulting Intern · B.Tech IT '28",
+    "B.Tech Information Technology student at CBIT focused on AI systems, scalable backends, and reliable full-stack products.",
+  statusSummary: "B.Tech IT '28 · CBIT, Hyderabad",
+  portraitSubtitle: "Aspiring Software Engineer · CBIT '28",
   location: "Hyderabad, India",
   email: "shriramsura@gmail.com",
   github: "https://github.com/shriram-sura",
@@ -124,7 +125,7 @@ export const PROFILE = {
     paragraphs: [
       "I'm Shriram, a third-year Information Technology student at Chaitanya Bharathi Institute of Technology, Hyderabad.",
       "I enjoy building software that combines intelligence, thoughtful design and practical engineering. My interests span AI-powered applications, machine learning, backend development and full-stack product development.",
-      "Through academic projects, hackathons and my AI consulting internship, I'm developing the skills to turn ideas into reliable and useful products.",
+      "Through software projects, hackathons and hands-on engineering work, I'm developing the skills to turn ideas into reliable and useful products.",
       "I believe good engineering is not just about writing code. It's about understanding the problem, making thoughtful technical decisions and delivering solutions that work.",
     ],
     quickFacts: [
@@ -132,7 +133,7 @@ export const PROFILE = {
       { label: "University", value: "CBIT · Class of 2028" },
       { label: "CGPA", value: "8.2 / 10" },
       { label: "Location", value: "Hyderabad, India" },
-      { label: "Focus", value: "AI & Software Engineering" },
+      { label: "Focus", value: "AI & Full-Stack Development" },
     ],
   },
 } as const;
@@ -477,5 +478,5 @@ export const CURRENTLY_LEARNING = [
   "Developing deeper full-stack and backend engineering skills.",
   "Exploring AI agents, RAG and intelligent applications.",
   "Learning scalable software architecture and system design.",
-  "Gaining practical experience through my AI consulting internship.",
+  "Building measurable evaluation suites for ML and LLM systems.",
 ];

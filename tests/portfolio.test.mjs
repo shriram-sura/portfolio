@@ -179,11 +179,19 @@ test("public resume PDF contains verified clean URIs and no UTM or tel leaks", (
 
 test("verified data points and links exist in data/portfolio.ts", () => {
   const data = fs.readFileSync(path.join(ROOT, "data/portfolio.ts"), "utf8");
+  const hero = fs.readFileSync(
+    path.join(ROOT, "components/sections/hero-section.tsx"),
+    "utf8",
+  );
+  const layout = fs.readFileSync(path.join(ROOT, "app/layout.tsx"), "utf8");
+  assert.ok(data.includes("Aspiring Software Engineer | AI & Full-Stack Development"));
   assert.ok(data.includes("shriramsura@gmail.com"));
   assert.ok(data.includes("https://github.com/shriram-sura"));
   assert.ok(data.includes("https://www.linkedin.com/in/shriram-sura-a93453271/"));
   assert.ok(data.includes("Mygo Consulting India Pvt. Ltd."));
   assert.ok(data.includes("8.2 / 10"));
+  assert.equal(hero.includes("Mygo Consulting"), false);
+  assert.equal(layout.includes("AI Consulting Intern"), false);
 });
 
 test("GitHub snapshot returns curated fallback cleanly when API is unavailable", async () => {
